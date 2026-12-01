@@ -138,10 +138,11 @@ const keepsakes=[
  {img:'dragons',name:'无牙仔和光煞',line:'你的 LO，我的 VE。凑在一起，刚刚好。',t:.56,a:.04},
  {img:'roses',name:'给你的红玫瑰',line:'2026.11.22',t:.70,a:2.57},
  {img:'us',name:'我们两个',line:'cfh❤wmq',t:.79,a:1.15},
+ {img:'garden-doll',detail:'garden-photo',name:'合肥植物园',line:'2026.11.15',t:.88,a:-.20},
 ];
 let selected=0;
 for(const [i,k] of keepsakes.entries()){
- const button=document.createElement('button');button.className='charm';button.setAttribute('aria-label',k.name);
+ const button=document.createElement('button');button.className='charm';button.dataset.item=k.img;button.setAttribute('aria-label',k.name);
  const img=new Image();img.src=k.img+'.webp';img.alt='';button.append(img);
  button.onclick=()=>openKeepsake(i);$('#charms').append(button);k.button=button;
 }
@@ -150,13 +151,13 @@ function drawCharms(time){
   const a=k.a+angle,z=Math.sin(a),[x,y]=pos(a,k.t,R*Math.pow(k.t,.8)*.83);
   k.button.hidden=z<-.23;
   k.button.style.left=x+'px';k.button.style.top=y+'px';
-  k.button.style.setProperty('--width',Math.min(84,Math.max(34,H*(k.img==='us'||k.img==='dragons'?.145:.12)))+'px');
+  k.button.style.setProperty('--width',Math.min(84,Math.max(34,H*(k.img==='us'||k.img==='dragons'||k.img==='garden-doll'?.145:.12)))+'px');
   k.button.style.setProperty('--sway',(.7+Math.sin(time*.85+k.t*17)*2.4)+'deg');
  }
 }
 function showItem(i){
  selected=(i+keepsakes.length)%keepsakes.length;const k=keepsakes[selected];
- const photo=$('.object');photo.src=k.img+'.webp';photo.alt=k.name;
+ const photo=$('.object');photo.src=(k.detail||k.img)+'.webp';photo.alt=k.name;
  card.dataset.item=k.img;$('#detail-title').textContent=k.name;$('.caption p').textContent=k.line;
  $('.counter').textContent=(selected+1)+' / '+keepsakes.length;
 }
