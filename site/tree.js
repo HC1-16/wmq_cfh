@@ -139,6 +139,7 @@ const keepsakes=[
  {img:'roses',name:'给你的红玫瑰',line:'2026.11.22',t:.70,a:2.57},
  {img:'us',name:'我们两个',line:'cfh❤wmq',t:.79,a:1.15},
  {img:'garden-doll',detail:'garden-photo',name:'合肥植物园',line:'2026.11.15',t:.88,a:-.20},
+ {img:'bento',detail:'bento-chat',name:'打不碎的爱心便当',line:'2026.12.02',t:.93,a:2.34},
 ];
 let selected=0;
 for(const [i,k] of keepsakes.entries()){
