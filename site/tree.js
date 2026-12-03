@@ -133,7 +133,7 @@ canvas.onpointerdown=e=>{held=e.pointerId;canvas.setPointerCapture(held);canvas.
 canvas.onpointermove=e=>{if(held!==e.pointerId)return;const dx=e.clientX-Number(canvas.dataset.x);canvas.dataset.x=e.clientX;angle+=dx*.009;velocity=Math.max(-2,Math.min(2,dx*.08));if(motion.matches)refresh()};
 canvas.onlostpointercapture=()=>{held=null};
 const keepsakes=[
- {img:'squish',name:'彩色方糖捏捏',line:'扭一下试试',t:.28,a:1.05},
+ {img:'squish',name:'彩色方糖捏捏',line:'捏一下试试',t:.28,a:1.05},
  {img:'taro',name:'香芋味优乐美',line:'这杯优乐美给你。',t:.44,a:2.28},
  {img:'dragons',name:'无牙仔和光煞',line:'你的 LO，我的 VE。凑在一起，刚刚好。',t:.56,a:.04},
  {img:'roses',name:'给你的红玫瑰',line:'2026.11.22',t:.70,a:2.57},
