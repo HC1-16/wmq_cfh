@@ -140,6 +140,7 @@ const keepsakes=[
  {img:'us',name:'我们两个',line:'cfh❤wmq',t:.79,a:1.15},
  {img:'garden-doll',detail:'garden-photo',name:'合肥植物园',line:'2026.11.15',t:.88,a:-.20},
  {img:'bento',detail:'bento-chat',name:'打不碎的爱心便当',line:'2026.12.02',t:.93,a:2.34},
+ {img:'december-gifts',name:'2026.12.05',line:'谢谢你像填满了我的心一样填满了我的包',t:.56,a:1.29},
 ];
 let selected=0;
 for(const [i,k] of keepsakes.entries()){
@@ -152,7 +153,7 @@ function drawCharms(time){
   const a=k.a+angle,z=Math.sin(a),[x,y]=pos(a,k.t,R*Math.pow(k.t,.8)*.83);
   k.button.hidden=z<-.23;
   k.button.style.left=x+'px';k.button.style.top=y+'px';
-  k.button.style.setProperty('--width',Math.min(84,Math.max(34,H*(k.img==='us'||k.img==='dragons'||k.img==='garden-doll'?.145:.12)))+'px');
+  k.button.style.setProperty('--width',Math.min(84,Math.max(34,H*(k.img==='us'||k.img==='dragons'||k.img==='garden-doll'||k.img==='december-gifts'?.145:.12)))+'px');
   k.button.style.setProperty('--sway',(.7+Math.sin(time*.85+k.t*17)*2.4)+'deg');
  }
 }
@@ -163,7 +164,7 @@ function showItem(i){
  $('.counter').textContent=(selected+1)+' / '+keepsakes.length;
 }
 function openKeepsake(i){showItem(i);card.showModal();cancelAnimationFrame(raf)}
-$('.memory').onclick=()=>openKeepsake(0);$('.close').onclick=()=>card.close();
+$('.close').onclick=()=>card.close();
 $('.previous').onclick=()=>showItem(selected-1);$('.next').onclick=()=>showItem(selected+1);
 $('.object').onclick=()=>{if(card.dataset.item==='squish'&&!motion.matches)$('.object').animate([{transform:'scale(1)'},{transform:'rotate(-13deg) skewX(-8deg) scale(1.06,.94)'},{transform:'rotate(8deg) skewX(4deg)'},{transform:'scale(1)'}],{duration:540})};
 card.onclose=refresh;
